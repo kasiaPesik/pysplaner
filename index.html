@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Nauki 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    background: #fff;
+    color: #1a1a1a;
+    padding: 48px 32px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+
+  .subtitle {
+    font-size: 13px;
+    color: #888;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 32px;
+    padding: 12px 16px;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    background: #fafafa;
+  }
+
+  .legend-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #aaa;
+    margin-right: 4px;
+  }
+
+  .leg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #555;
+  }
+
+  .leg-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  .phase-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 12px;
+    border-radius: 99px;
+    display: inline-block;
+    margin-bottom: 10px;
+    margin-top: 28px;
+  }
+
+  .phase-bi   { background: #e8f1fd; color: #2563eb; }
+  .phase-sql  { background: #ede9fe; color: #7c3aed; }
+  .phase-py   { background: #d1fae5; color: #059669; }
+  .phase-ml   { background: #fff3e0; color: #d97706; }
+  .phase-skip { background: #f3f3f3; color: #999; }
+
+  .month {
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .month-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    background: #fafafa;
+    user-select: none;
+  }
+
+  .month-header:hover { background: #f3f3f3; }
+
+  .month-num {
+    font-size: 11px;
+    color: #bbb;
+    font-weight: 500;
+    width: 56px;
+    flex-shrink: 0;
+  }
+
+  .month-title { font-weight: 500; font-size: 13px; flex: 1; }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 2px 9px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  .tag-bi   { background: #e8f1fd; color: #2563eb; }
+  .tag-sql  { background: #ede9fe; color: #7c3aed; }
+  .tag-py   { background: #d1fae5; color: #059669; }
+  .tag-ml   { background: #fff3e0; color: #d97706; }
+  .tag-skip { background: #f3f3f3; color: #999; }
+
+  .chevron { font-size: 10px; color: #ccc; transition: transform 0.2s; flex-shrink: 0; }
+
+  .month-body {
+    display: none;
+    padding: 8px 16px 14px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .month-body.open { display: block; }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #f5f5f5;
+  }
+
+  .item:last-of-type { border-bottom: none; }
+
+  .item-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .dot-kurs    { background: #2563eb; }
+  .dot-ksiazka { background: #059669; }
+  .dot-skip    { background: #ccc; }
+
+  .item-name { font-size: 13px; line-height: 1.4; font-weight: 400; }
+  .item-type { font-size: 10px; color: #bbb; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+  .item-note { font-size: 11px; color: #999; font-weight: 300; margin-top: 1px; line-height: 1.4; }
+
+  .month-summary {
+    font-size: 11px;
+    color: #aaa;
+    font-weight: 300;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .skip-item .item-name { color: #bbb; }
+  .skip-item .item-note { color: #ccc; }
+</style>
+</head>
+<body>
+
+<h1>Plan nauki 2026</h1>
+<p class="subtitle">Power BI → SQL → Python → Machine Learning · 1h dziennie · ~300h rocznie</p>
+
+<div class="legend">
+  <span class="legend-title">Legenda</span>
+  <div class="leg"><div class="leg-dot" style="background:#2563eb"></div> Kurs Udemy</div>
+  <div class="leg"><div class="leg-dot" style="background:#059669"></div> Książka</div>
+  <div class="leg"><div class="leg-dot" style="background:#ccc"></div> Pominięty</div>
+</div>
+
+<div class="phase-label phase-bi">Faza I — Power BI</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 01</span>
+    <span class="month-title">Power BI — start i Power Query</span>
+    <span class="tag tag-bi">Power BI</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body open">
+    <div class="item"><div class="item-dot dot-kurs"></div><div><div class="item-name">PL-300 certification prep: Microsoft Power BI Data Analyst</div><div class="item-type">Kurs Udemy</div><div class="item-note">Szeroki przegląd — importowanie danych, relacje, raporty</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Power Query w Excel i Power BI</div><div class="item-type">Książka</div><div class="item-note">Po kursie — fundament czyszczenia danych w BI</div></div></div>
+    <div class="month-summary">~25h · cel: samodzielnie zbudować raport i rozumieć model danych</div>
+  </div>
+</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 02</span>
+    <span class="month-title">Power BI — DAX zaawansowany</span>
+    <span class="tag tag-bi">Power BI</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item"><div class="item-dot dot-kurs"></div><div><div class="item-name">Microsoft Power BI Desktop: Advanced DAX for Data Analysis</div><div class="item-type">Kurs Udemy</div><div class="item-note">Miary, kalkulacje czasowe, kontekst filtrów</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Kompletny przewodnik po DAX</div><div class="item-type">Książka</div><div class="item-note">Po kursie — pogłębienie i utrwalenie</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">DAX i Power BI w analizie danych</div><div class="item-type">Książka</div><div class="item-note">Praktyczne zastosowania — czytaj wybiórczo</div></div></div>
+    <div class="month-summary">~25h · cel: pisać złożone miary DAX bez posiłkowania się Google</div>
+  </div>
+</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 03</span>
+    <span class="month-title">Power BI — modelowanie + KPI</span>
+    <span class="tag tag-bi">Power BI</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Modelowania tabelaryczne</div><div class="item-type">Książka</div><div class="item-note">Modele gwiazdkowe, wymiary, fakty — teoria za Power BI</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Microsoft Power BI dla zaawansowanych</div><div class="item-type">Książka</div><div class="item-note">Zaawansowane scenariusze, optymalizacja raportów</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">KPI kluczowe wskaźniki efektywności</div><div class="item-type">Książka</div><div class="item-note">Co mierzyć i jak prezentować — logika biznesowa za dashboardami</div></div></div>
+    <div class="month-summary">~25h · cel: projektować modele danych i sensowne dashboardy KPI</div>
+  </div>
+</div>
+
+<div class="phase-label phase-sql">Faza II — SQL</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 04</span>
+    <span class="month-title">SQL — fundament</span>
+    <span class="tag tag-sql">SQL</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item"><div class="item-dot dot-kurs"></div><div><div class="item-name">SQL dla początkujących — PostgreSQL (z podręcznikiem PDF)</div><div class="item-type">Kurs Udemy</div><div class="item-note">SELECT, JOIN, GROUP BY, podzapytania — od podstaw</div></div></div>
+    <div class="item"><div class="item-dot dot-kurs"></div><div><div class="item-name">SQL — MySQL for Data Analytics and Business Intelligence</div><div class="item-type">Kurs Udemy</div><div class="item-note">Analityczne podejście do SQL, realne projekty BI</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">SQL dla analityków danych</div><div class="item-type">Książka</div><div class="item-note">Po kursach — utrwalenie z perspektywy analitycznej</div></div></div>
+    <div class="month-summary">~25h · cel: swobodne zapytania analityczne, okna, agregaty</div>
+  </div>
+</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 05</span>
+    <span class="month-title">SQL — zaawansowany</span>
+    <span class="tag tag-sql">SQL</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">SQL zapytania i techniki dla bazodanowców</div><div class="item-type">Książka</div><div class="item-note">Optymalizacja, indeksy, złożone zapytania</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Analiza danych z wykorzystaniem SQL-a</div><div class="item-type">Książka</div><div class="item-note">Window functions, CTE — zaawansowana analityka</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Inżynieria danych w praktyce</div><div class="item-type">Książka</div><div class="item-note">Jak SQL łączy się z pipeline'ami danych</div></div></div>
+    <div class="month-summary">~25h · cel: SQL na poziomie seniora, rozumienie architektury danych</div>
+  </div>
+</div>
+
+<div class="phase-label phase-py">Faza III — Python & Data Science</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 06</span>
+    <span class="month-title">Python — podstawy</span>
+    <span class="tag tag-py">Python</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item"><div class="item-dot dot-kurs"></div><div><div class="item-name">Python dla początkujących</div><div class="item-type">Kurs Udemy</div><div class="item-note">Składnia, typy, pętle, funkcje — solidny fundament</div></div></div>
+    <div class="item"><div class="item-dot dot-kurs"></div><div><div class="item-name">Python 3 od Podstaw do Eksperta</div><div class="item-type">Kurs Udemy — pierwsze moduły</div><div class="item-note">Uzupełnienie — nie kończ całości teraz, wróć w mies. 7</div></div></div>
+    <div class="month-summary">~25h · cel: samodzielnie pisać skrypty, rozumieć kod innych</div>
+  </div>
+</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 07</span>
+    <span class="month-title">Python — analiza danych + GIT</span>
+    <span class="tag tag-py">Python</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item"><div class="item-dot dot-kurs"></div><div><div class="item-name">Data Analysis with Pandas and Python</div><div class="item-type">Kurs Udemy</div><div class="item-note">Pandas, NumPy — praca z danymi jak w SQL, tylko w Pythonie</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Python w analizie danych</div><div class="item-type">Książka</div><div class="item-note">Po kursie — utrwalenie Pandas i wizualizacji</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">GIT. Rozproszony system kontroli wersji</div><div class="item-type">Książka</div><div class="item-note">Krótka, można przeczytać w weekend</div></div></div>
+    <div class="month-summary">~25h · cel: analiza danych w Pythonie + kontrola wersji kodu</div>
+  </div>
+</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 08</span>
+    <span class="month-title">Statystyka + matematyka DS</span>
+    <span class="tag tag-py">Python</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Statystyka dla bystrzaków</div><div class="item-type">Książka</div><div class="item-note">Rozkłady, testy, korelacja — bez wzorów dla wzorów</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Podstawy matematyki w data science</div><div class="item-type">Książka</div><div class="item-note">Algebra liniowa i rachunek — tyle ile potrzeba do ML</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Data science od podstaw</div><div class="item-type">Książka</div><div class="item-note">Całościowy obraz procesu DS przed wejściem w ML</div></div></div>
+    <div class="month-summary">~25h · cel: rozumieć co stoi za algorytmami zanim je użyjesz</div>
+  </div>
+</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 09</span>
+    <span class="month-title">Data Science + analityk danych</span>
+    <span class="tag tag-py">Python</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item"><div class="item-dot dot-kurs"></div><div><div class="item-name">The Data Science Course: Complete Data Science Bootcamp 2026</div><div class="item-type">Kurs Udemy</div><div class="item-note">Wybieraj moduły których nie znasz — nie przerabiaj od zera</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Data science. Wyzwania i rozwiązania</div><div class="item-type">Książka</div><div class="item-note">Realne case studies</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Analityk danych</div><div class="item-type">Książka</div><div class="item-note">Rola analityka, procesy, komunikacja wyników</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Mistrz analizy danych</div><div class="item-type">Książka</div><div class="item-note">Zaawansowane techniki analityczne</div></div></div>
+    <div class="month-summary">~25h · cel: pełny obraz od danych do wniosków biznesowych</div>
+  </div>
+</div>
+
+<div class="phase-label phase-ml">Faza IV — Machine Learning</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 10</span>
+    <span class="month-title">Machine Learning — start</span>
+    <span class="tag tag-ml">ML</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item"><div class="item-dot dot-kurs"></div><div><div class="item-name">Machine Learning A–Z: AI, Python & R + ChatGPT Prize</div><div class="item-type">Kurs Udemy</div><div class="item-note">Regresja, klasyfikacja, clustering — szeroki przegląd</div></div></div>
+    <div class="item"><div class="item-dot dot-kurs"></div><div><div class="item-name">Logistic Regression Practical Case Study</div><div class="item-type">Kurs Udemy</div><div class="item-note">Jeden algorytm dogłębnie — buduje intuicję</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Uczenie maszynowe w Pythonie. Receptury</div><div class="item-type">Książka</div><div class="item-note">Konkretne przepisy na konkretne problemy ML</div></div></div>
+    <div class="month-summary">~25h · cel: samodzielnie zbudować i ocenić model ML</div>
+  </div>
+</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 11</span>
+    <span class="month-title">ML biblioteki + deep learning</span>
+    <span class="tag tag-ml">ML</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item"><div class="item-dot dot-kurs"></div><div><div class="item-name">Uczenie maszynowe z użyciem Scikit-learn, keras, tensorflow</div><div class="item-type">Kurs Udemy</div><div class="item-note">Praktyczna implementacja modeli w bibliotekach</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Matematyka w deep learningu</div><div class="item-type">Książka</div><div class="item-note">Po kursie — wsteczna propagacja, funkcje straty, optymalizacja</div></div></div>
+    <div class="month-summary">~25h · cel: modele w Scikit-learn i pierwsze sieci neuronowe</div>
+  </div>
+</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">Mies. 12</span>
+    <span class="month-title">Google Analytics + finał roku</span>
+    <span class="tag tag-ml">Finał</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Google Analytics</div><div class="item-type">Książka</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">Automatyzacja nudnych zadań w Pythonie</div><div class="item-type">Książka</div><div class="item-note">Bonus — teraz ma sens bo znasz już Pythona</div></div></div>
+    <div class="item"><div class="item-dot dot-ksiazka"></div><div><div class="item-name">LLM w projektowaniu oprogramowania</div><div class="item-type">Książka</div><div class="item-note">Na koniec — masz już kontekst żeby wyciągnąć z tego wartość</div></div></div>
+    <div class="month-summary">~25h · cel: zamknięcie roku, uzupełnienie białych plam</div>
+  </div>
+</div>
+
+<div class="phase-label phase-skip">Pominięte / opcjonalne</div>
+
+<div class="month">
+  <div class="month-header" onclick="toggle(this)">
+    <span class="month-num">—</span>
+    <span class="month-title">Excel, duplikaty, automatyzacja</span>
+    <span class="tag tag-skip">Pomiń</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="month-body">
+    <div class="item skip-item"><div class="item-dot dot-skip"></div><div><div class="item-name">Unlock Excel VBA and Excel Macros</div><div class="item-note">Nie korzystasz z Excela</div></div></div>
+    <div class="item skip-item"><div class="item-dot dot-skip"></div><div><div class="item-name">Excel To EXE, Make Secure Windows Applications From Excel</div><div class="item-note">Nie korzystasz z Excela</div></div></div>
+    <div class="item skip-item"><div class="item-dot dot-skip"></div><div><div class="item-name">Automate Everything with Python</div><div class="item-note">Masz książkę — kurs zbędny</div></div></div>
+    <div class="item skip-item"><div class="item-dot dot-skip"></div><div><div class="item-name">100 Days of Code: Complete Python Pro Bootcamp</div><div class="item-note">Za długi, za szeroki — masz lepsze kursy Python</div></div></div>
+    <div class="item skip-item"><div class="item-dot dot-skip"></div><div><div class="item-name">The Complete Oracle SQL Bootcamp</div><div class="item-note">Masz już 2 kursy + 3 książki SQL — Oracle zbędny</div></div></div>
+    <div class="item skip-item"><div class="item-dot dot-skip"></div><div><div class="item-name">Skuteczna inżynieria promptów</div><div class="item-note">Chcesz pracować bez AI — zostaw na później</div></div></div>
+  </div>
+</div>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
+}
+</script>
+</body>
+</html>
